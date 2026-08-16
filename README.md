@@ -1,181 +1,136 @@
-# Multilingual Semantic Search
+# Cross-Lingual Semantic Similarity Analysis
 
-A small NLP project demonstrating multilingual semantic search between Persian and English using sentence embeddings.
+A small NLP project exploring semantic similarity between Persian and English sentences using multilingual sentence embeddings.
 
 ## Overview
 
-This project uses a multilingual Sentence Transformer model to represent sentences as dense vector embeddings and retrieve semantically similar sentences using cosine similarity.
+This project demonstrates how a multilingual Sentence Transformer can represent Persian and English sentences in a shared semantic embedding space.
 
-The system can identify semantic relationships across Persian and English, even when the wording is different.
+The experiment compares semantically related Persian-English sentence pairs using cosine similarity.
 
-For example:
+The goal is to explore whether a pretrained multilingual model can capture cross-lingual semantic relationships without explicit translation.
 
-```text
-Query:
-امروز اصلا انرژی ندارم.
+## Objective
 
-Top results:
+The main objective is to investigate cross-lingual semantic alignment between Persian and English using sentence embeddings.
 
-0.5927 | I feel exhausted today.
-0.5900 | امروز احساس خستگی زیادی دارم.
-0.5764 | I am very tired today.
-```
+The project focuses on:
 
-This demonstrates semantic similarity rather than simple keyword matching.
+* Multilingual sentence representation
+* Cross-lingual semantic similarity
+* Sentence embeddings
+* Cosine similarity
+* Persian-English NLP
 
 ## Model
 
-The project uses:
+**Model:** `paraphrase-multilingual-MiniLM-L12-v2`
 
-`paraphrase-multilingual-MiniLM-L12-v2`
+The model is provided through the Sentence Transformers framework and supports multilingual sentence embeddings.
 
-from the Sentence Transformers library.
+## Method
 
-The model produces a **384-dimensional embedding** for each sentence.
+For each Persian-English sentence pair:
 
-## Features
+1. The Persian sentence is encoded into a dense vector representation.
+2. The English sentence is encoded into a dense vector representation.
+3. Cosine similarity is calculated between the two embeddings.
+4. The resulting score is used as an indicator of semantic alignment.
 
-* Multilingual sentence embeddings
-* Persian-English semantic matching
-* Cosine similarity
-* Top-k semantic retrieval
-* Interactive command-line search
-* Top-1 Accuracy
-* Top-3 Retrieval
-* Mean Reciprocal Rank (MRR)
+Higher cosine similarity indicates greater similarity in the embedding space.
 
-## Evaluation
+## Experimental Data
 
-The project includes a manually constructed evaluation dataset containing **15 queries** in Persian and English.
+The experiment uses three manually selected Persian-English sentence pairs:
 
-The queries cover several semantic categories, including:
+| Pair | Persian                          | English                       |
+| ---- | -------------------------------- | ----------------------------- |
+| 1    | من امروز خیلی خسته‌ام.           | I am very tired today.        |
+| 2    | من درباره آینده‌ام نگرانم.       | I am worried about my future. |
+| 3    | او در حال مطالعه زبان‌شناسی است. | She is studying linguistics.  |
 
-* Fatigue and lack of energy
-* Concern about the future
-* Weather
-* Laptop purchase
-* Linguistics
+## Results
 
-The system was evaluated using:
+| Pair        | Cosine Similarity |
+| ----------- | ----------------: |
+| Pair 1      |            0.9730 |
+| Pair 2      |            0.9796 |
+| Pair 3      |            0.7697 |
+| **Average** |        **0.9075** |
 
-* Top-1 Accuracy
-* Top-3 Accuracy
-* Mean Reciprocal Rank (MRR)
+**Highest similarity:** 0.9796
+**Lowest similarity:** 0.7697
 
-### Results
+## Interpretation
 
-| Metric         |      Result |
-| -------------- | ----------: |
-| Top-1 Accuracy | **100.00%** |
-| Top-3 Accuracy | **100.00%** |
-| MRR            |  **1.0000** |
+The results show strong semantic alignment for the first two sentence pairs, with similarity scores above 0.97.
 
-These results are based on a small manually constructed evaluation set and are intended as a demonstration of the retrieval pipeline rather than as a large-scale benchmark.
+The third pair produced a lower score of 0.7697. This demonstrates that cross-lingual similarity is not uniform across all sentence pairs, even when the sentences are semantically related.
 
-## Installation
+The results should be interpreted as an exploratory experiment rather than a formal evaluation of model accuracy.
 
-Create and activate a Python virtual environment:
+The average score of 0.9075 is the mean cosine similarity across the three manually selected sentence pairs. It should **not** be interpreted as classification accuracy or model accuracy.
 
-```bash
-python3 -m venv nlp_env
-source nlp_env/bin/activate
-```
+## Limitations
 
-Install the dependencies:
+This experiment has several important limitations:
 
-```bash
-pip install -r requirements.txt
-```
+* The dataset contains only three sentence pairs.
+* The sentence pairs were manually selected rather than sampled from a benchmark dataset.
+* No statistical significance testing was performed.
+* The experiment does not compare multiple multilingual models.
+* Cosine similarity alone does not provide a complete evaluation of cross-lingual semantic understanding.
 
-## Usage
+Therefore, the results are exploratory and should not be generalized to overall model performance.
 
-Run the interactive semantic search:
+## Future Work
 
-```bash
-python3 semantic_search.py
-```
+Potential extensions include:
 
-Then enter a sentence when prompted:
-
-```text
-Enter your query (or type 'exit' to quit):
-```
-
-For example:
-
-```text
-امروز اصلا انرژی ندارم
-```
-
-The system returns the three most semantically similar sentences.
-
-Type `exit` to quit.
-
-## Evaluation
-
-Run:
-
-```bash
-python3 evaluate.py
-```
-
-The evaluation script reports:
-
-* Top-3 retrieved results
-* Top-1 semantic match
-* Top-3 semantic match
-* First acceptable result rank
-* Top-1 Accuracy
-* Top-3 Accuracy
-* MRR
-
-## Project Structure
-
-```text
-multilingual-semantic-search/
-├── semantic_search.py
-├── evaluate.py
-├── requirements.txt
-└── README.md
-```
-
-### `semantic_search.py`
-
-Interactive semantic search using multilingual sentence embeddings and cosine similarity.
-
-### `evaluate.py`
-
-Evaluation script for Top-1 Accuracy, Top-3 Accuracy, and MRR.
-
-### `requirements.txt`
-
-Python dependencies required to run the project.
+* Testing the model on a larger Persian-English dataset
+* Comparing multiple multilingual embedding models
+* Evaluating performance against human similarity judgments
+* Using established multilingual semantic similarity benchmarks
+* Investigating linguistic factors that affect cross-lingual similarity
+* Visualizing sentence embeddings in a lower-dimensional space
 
 ## Technologies
 
 * Python
 * Sentence Transformers
 * PyTorch
+* Transformers
+* Multilingual Sentence Embeddings
 * Cosine Similarity
-* Multilingual NLP
-* Semantic Search
-* Sentence Embeddings
 
-## Future Work
+## How to Run
 
-* Larger multilingual evaluation datasets
-* Public benchmark datasets
-* More Persian NLP examples
-* Semantic search over larger document collections
-* Visualization of sentence embeddings
-* Comparison of multilingual embedding models
-* Retrieval-augmented applications
+Create and activate a Python virtual environment, then install the required dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run the analysis:
+
+```bash
+python3 embedding_analysis.py
+```
+
+## Project Structure
+
+```text
+cross-lingual-embedding-analysis/
+├── embedding_analysis.py
+├── README.md
+└── requirements.txt
+```
 
 ## Author
 
 **Maryam Fouladi, PhD**
 
-PhD in Linguistics (Psycholinguistics)
+Linguistics | Psycholinguistics | Computational Linguistics | NLP
 
-Research interests include multilingual NLP, semantic representation, psycholinguistics, and language technology.
+This project represents an exploratory step toward applying linguistic expertise to computational and multilingual NLP.
 
